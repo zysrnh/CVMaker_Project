@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, User } from 'lucide-react';
+import { Github, Globe, Mail, MapPin, Phone, User } from 'lucide-react';
 import { CvData } from '../types/cv';
 
 interface CvPreviewProps {
@@ -95,6 +95,26 @@ export function CvPreview({ data }: CvPreviewProps) {
                   </span>
                   <span>{data.phone}</span>
                 </li>
+                {data.github && (
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#27395B] text-white">
+                      <Github className="h-3 w-3" strokeWidth={2.2} />
+                    </span>
+                    <span className="break-all">
+                      {data.github.replace(/^https?:\/\//, '')}
+                    </span>
+                  </li>
+                )}
+                {data.website && (
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#27395B] text-white">
+                      <Globe className="h-3 w-3" strokeWidth={2.2} />
+                    </span>
+                    <span className="break-all">
+                      {data.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    </span>
+                  </li>
+                )}
               </ul>
             </section>
 

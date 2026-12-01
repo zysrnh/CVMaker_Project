@@ -27,6 +27,8 @@ export interface CvData {
   email: string;
   address: string;
   phone: string;
+  github: string;
+  website: string;
   about: string;
   skills: string[];
   languages: LanguageItem[];

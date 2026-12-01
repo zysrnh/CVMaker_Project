@@ -8,8 +8,10 @@ export const defaultCvData: CvData = {
   address:
     'Komplek Bumi Sari Indah Blok C39 RT 2 RW 17, Kel. Manggahang, Kec. Baleendah',
   phone: '083861669565',
+  github: 'github.com/zysrnh',
+  website: 'https://zysrnh.github.io/MiniPortofolio_UTS/',
   about:
-    'Fullstack Web Developer yang berpengalaman membangun aplikasi web modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, dan Tailwind CSS. Terbiasa menangani proyek instansi pemerintahan, sistem event & registrasi, portal akademik, hingga aplikasi bisnis dengan fokus pada arsitektur yang rapi dan antarmuka yang fungsional.',
+    'Mahasiswa S1 Teknik Informatika (Semester 3) di Institut Digital Ekonomi LPKIA sekaligus Fullstack Web Developer yang berpengalaman membangun aplikasi web modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, dan Tailwind CSS. Terbiasa menangani proyek instansi pemerintahan, sistem event & registrasi, portal akademik, hingga aplikasi bisnis dengan fokus pada arsitektur yang rapi dan antarmuka yang fungsional.',
   skills: [
     'Laravel & PHP (Blade, REST API)',
     'React, TypeScript & Inertia.js',
@@ -47,7 +49,7 @@ export const defaultCvData: CvData = {
       role: 'Freelance Web Developer',
       period: '2025-Sekarang',
       description:
-        'Merancang dan membangun aplikasi web fullstack secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, Dashboard e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), YScrapy, NaooLift, dan CV Maker.',
+        'Merancang dan membangun aplikasi web fullstack secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, Dashboard e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), web portofolio (MiniPortofolio & NaooPortofolio), YScrapy, NaooLift, dan CV Maker.',
     },
     {
       id: 'exp-3',

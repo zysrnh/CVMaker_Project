@@ -249,6 +249,26 @@ export function CvForm({ data, onChange }: CvFormProps) {
               className={inputClass}
             />
           </div>
+          <div>
+            <label className={labelClass}>GitHub</label>
+            <input
+              type="text"
+              value={data.github}
+              onChange={(e) => updateField('github', e.target.value)}
+              className={inputClass}
+              placeholder="github.com/username"
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Website / Portofolio</label>
+            <input
+              type="text"
+              value={data.website}
+              onChange={(e) => updateField('website', e.target.value)}
+              className={inputClass}
+              placeholder="https://..."
+            />
+          </div>
         </div>
       </section>
 
