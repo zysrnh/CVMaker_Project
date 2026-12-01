@@ -9,12 +9,13 @@ export const defaultCvData: CvData = {
     'Komplek Bumi Sari Indah Blok C39 RT 2 RW 17, Kel. Manggahang, Kec. Baleendah',
   phone: '083861669565',
   about:
-    'Fullstack Web Developer yang berpengalaman dalam membangun aplikasi web modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, dan Tailwind CSS. Terbiasa mengerjakan sistem informasi pemerintahan, portal akademik, serta aplikasi bisnis dengan fokus pada kejelasan arsitektur, keamanan data, dan antarmuka yang fungsional.',
+    'Fullstack Web Developer yang berpengalaman membangun aplikasi web modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, dan Tailwind CSS. Terbiasa menangani proyek instansi pemerintahan, sistem event & registrasi, portal akademik, hingga aplikasi bisnis dengan fokus pada arsitektur yang rapi dan antarmuka yang fungsional.',
   skills: [
     'Laravel & PHP (Blade, REST API)',
     'React, TypeScript & Inertia.js',
     'Tailwind CSS & Responsive UI',
     'JavaScript (ES6+) & DOM',
+    'Flutter / Dart (Mobile Companion)',
     'MySQL & Perancangan Database',
     'AI-Assisted & Agentic Development',
   ],
@@ -38,7 +39,7 @@ export const defaultCvData: CvData = {
       role: 'Freelance Fullstack Web Developer',
       period: '2025-Sekarang',
       description:
-        'Mengembangkan dan memelihara berbagai sistem informasi berbasis web untuk kebutuhan instansi pemerintahan dan klien bisnis (seperti SIKTN, Patenpakminko, dan Asita Meeting) menggunakan Laravel, Blade, dan integrasi database relasional.',
+        'Mengembangkan berbagai sistem informasi instansi, event, dan klien bisnis menggunakan Laravel/Blade serta aplikasi scanner mobile (Flutter), antara lain Absensi Kadin, Asita Meeting & Mobile Scan, Hipmi Jabar, Tahura Hunt Venture, Nawasena CRM, Patenpakminko, Ikhlas Arsip, Smadiment, BNI & ISMI Registration, serta Mitsubishi.',
     },
     {
       id: 'exp-2',
@@ -46,7 +47,7 @@ export const defaultCvData: CvData = {
       role: 'Freelance Web Developer',
       period: '2025-Sekarang',
       description:
-        'Merancang dan membangun aplikasi web fullstack secara mandiri, meliputi sistem Absensi Kadin 2026 (Laravel & scanner), portal akademik serta CBT IAI Persis (Perpustakaan, MBKM, IAT), dan simulasi aplikasi pajak CoreTax Simulator berbasis React & Laravel.',
+        'Merancang dan membangun aplikasi web fullstack secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, Dashboard e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), YScrapy, NaooLift, dan CV Maker.',
     },
     {
       id: 'exp-3',
@@ -54,7 +55,7 @@ export const defaultCvData: CvData = {
       role: 'Anggota Himpunan Mahasiswa Teknik Informatika',
       period: '2025-Sekarang',
       description:
-        'Berperan aktif dalam kegiatan organisasi kemahasiswaan program studi Teknik Informatika serta berkontribusi dalam pengembangan website dan kebutuhan teknis internal himpunan.',
+        'Berperan aktif dalam kegiatan organisasi kemahasiswaan serta mengembangkan sistem dan platform internal himpunan berbasis web, seperti POKJA HIMA, Forum HMIF (TypeScript), dan Himtech (Laravel Blade).',
     },
   ],
 };
