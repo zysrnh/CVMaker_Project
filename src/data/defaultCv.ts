@@ -27,25 +27,11 @@ export const defaultCvData: CvData = {
   ],
   education: [
     {
-      id: 'edu-1',
-      institution: 'Institut Digital Ekonomi LPKIA',
-      degree: 'S1 Teknik Informatika',
-      gpa: '',
-      period: '2025-Sekarang',
-    },
-    {
-      id: 'edu-2',
-      institution: 'SMKN 7 Baleendah',
-      degree: 'Rekayasa Perangkat Lunak',
-      gpa: '',
-      period: '2022-2025',
-    },
-    {
-      id: 'edu-3',
-      institution: 'MTs Negeri 1 Bandung',
+      id: 'edu-5',
+      institution: 'RA Al-Anijiyyah',
       degree: '',
       gpa: '',
-      period: '2019-2022',
+      period: '2011-2013',
     },
     {
       id: 'edu-4',
@@ -55,11 +41,25 @@ export const defaultCvData: CvData = {
       period: '2013-2019',
     },
     {
-      id: 'edu-5',
-      institution: 'RA Al-Anijiyyah',
+      id: 'edu-3',
+      institution: 'MTs Negeri 1 Bandung',
       degree: '',
       gpa: '',
-      period: '2011-2013',
+      period: '2019-2022',
+    },
+    {
+      id: 'edu-2',
+      institution: 'SMKN 7 Baleendah',
+      degree: 'Rekayasa Perangkat Lunak',
+      gpa: '',
+      period: '2022-2025',
+    },
+    {
+      id: 'edu-1',
+      institution: 'Institut Digital Ekonomi LPKIA',
+      degree: 'S1 Teknik Informatika',
+      gpa: '',
+      period: '2025-Sekarang',
     },
   ],
   experience: [
