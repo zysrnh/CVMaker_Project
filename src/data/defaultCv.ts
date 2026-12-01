@@ -2,7 +2,7 @@ import { CvData } from '../types/cv';
 
 export const defaultCvData: CvData = {
   fullName: 'ZAKI YUSRON HASYIMMI',
-  subtitle: 'Fullstack Web Developer',
+  subtitle: 'Fullstack Web & Mobile Developer',
   photoUrl: `${import.meta.env.BASE_URL}profile.jpg`,
   email: 'naooolaf@gmail.com',
   address:
@@ -11,13 +11,13 @@ export const defaultCvData: CvData = {
   github: 'github.com/zysrnh',
   website: 'https://zysrnh.github.io/MiniPortofolio_UTS/',
   about:
-    'Mahasiswa S1 Teknik Informatika (Semester 3) di Institut Digital Ekonomi LPKIA sekaligus Fullstack Web Developer yang berpengalaman membangun aplikasi web modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, dan Tailwind CSS. Terbiasa menangani proyek instansi pemerintahan, sistem event & registrasi, portal akademik, hingga aplikasi bisnis dengan fokus pada arsitektur yang rapi dan antarmuka yang fungsional.',
+    'Mahasiswa S1 Teknik Informatika (Semester 3) di Institut Digital Ekonomi LPKIA sekaligus Fullstack Web & Mobile Developer. Berpengalaman membangun aplikasi web dan mobile modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, Tailwind CSS, serta Flutter/Dart untuk sistem pemerintahan, portal akademik, event, dan bisnis.',
   skills: [
     'Laravel & PHP (Blade, REST API)',
     'React, TypeScript & Inertia.js',
     'Tailwind CSS & Responsive UI',
     'JavaScript (ES6+) & DOM',
-    'Flutter / Dart (Mobile Companion)',
+    'Flutter / Dart (Mobile App)',
     'MySQL & Perancangan Database',
     'AI-Assisted & Agentic Development',
   ],
@@ -66,18 +66,18 @@ export const defaultCvData: CvData = {
     {
       id: 'exp-1',
       company: 'Cyberlabs',
-      role: 'Freelance Fullstack Web Developer',
+      role: 'Freelance Fullstack Web & Mobile Developer',
       period: '2025-Sekarang',
       description:
-        'Mengembangkan berbagai sistem informasi instansi, event, dan klien bisnis menggunakan Laravel/Blade serta aplikasi scanner mobile (Flutter), antara lain Absensi Kadin, Asita Meeting & Mobile Scan, Hipmi Jabar, Tahura Hunt Venture, Nawasena CRM, Patenpakminko, Ikhlas Arsip, Smadiment, BNI & ISMI Registration, serta Mitsubishi.',
+        'Mengembangkan sistem informasi instansi, event, dan klien bisnis menggunakan Laravel/Blade serta aplikasi scanner mobile (Flutter), seperti Absensi Kadin, Asita Meeting & Mobile Scan, Hipmi Jabar, Tahura Hunt Venture, Nawasena CRM, Patenpakminko, Ikhlas Arsip, Smadiment, BNI & ISMI Registration, serta Mitsubishi.',
     },
     {
       id: 'exp-2',
       company: 'Proyek Independen & Instansi',
-      role: 'Freelance Web Developer',
+      role: 'Freelance Web & Mobile Developer',
       period: '2025-Sekarang',
       description:
-        'Merancang dan membangun aplikasi web fullstack secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, Dashboard e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), web portofolio (MiniPortofolio & NaooPortofolio), YScrapy, NaooLift, dan CV Maker.',
+        'Membangun aplikasi web dan mobile secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), web portofolio (MiniPortofolio & NaooPortofolio), YScrapy, NaooLift, Naoo Mobile App, dan CV Maker.',
     },
     {
       id: 'exp-3',
@@ -85,7 +85,15 @@ export const defaultCvData: CvData = {
       role: 'Anggota Himpunan Mahasiswa Teknik Informatika',
       period: '2025-Sekarang',
       description:
-        'Berperan aktif dalam kegiatan organisasi kemahasiswaan serta mengembangkan sistem dan platform internal himpunan berbasis web, seperti POKJA HIMA, Forum HMIF (TypeScript), dan Himtech (Laravel Blade).',
+        'Aktif dalam kegiatan organisasi kemahasiswaan serta mengembangkan platform internal himpunan berbasis web, seperti POKJA HIMA, Forum HMIF (TypeScript), dan Himtech (Laravel Blade).',
+    },
+    {
+      id: 'exp-4',
+      company: 'Panitia PKKMB — IDE LPKIA',
+      role: 'Divisi Publikasi, Dekorasi & Dokumentasi (PDD)',
+      period: '2026',
+      description:
+        'Bertanggung jawab atas publikasi informasi kegiatan, pembuatan materi visual, serta dokumentasi acara selama rangkaian Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB).',
     },
   ],
 };

@@ -5,7 +5,7 @@ import { CvPreview } from './components/CvPreview';
 import { defaultCvData } from './data/defaultCv';
 import { CvData } from './types/cv';
 
-const STORAGE_KEY = 'cvmaker_data_v5';
+const STORAGE_KEY = 'cvmaker_data_v6';
 
 function loadInitialData(): CvData {
   try {
