@@ -4,18 +4,29 @@ import { CvForm } from './components/CvForm';
 import { CvPreview } from './components/CvPreview';
 import { CvPreviewModern } from './components/CvPreviewModern';
 import { CvPreviewSidebar } from './components/CvPreviewSidebar';
+import { CvPreviewYellow } from './components/CvPreviewYellow';
 import { defaultCvData } from './data/defaultCv';
 import { CvData } from './types/cv';
 
 const STORAGE_KEY = 'cvmaker_data_v8';
 const TEMPLATE_KEY = 'cvmaker_template_v1';
 
-type CvTemplate = 'classic-navy' | 'modern-mono' | 'sidebar-gold';
+type CvTemplate =
+  | 'classic-navy'
+  | 'modern-mono'
+  | 'sidebar-gold'
+  | 'yellow-editorial';
 
 function loadInitialTemplate(): CvTemplate {
   try {
     const saved = localStorage.getItem(TEMPLATE_KEY);
-    if (saved === 'modern-mono' || saved === 'sidebar-gold') return saved;
+    if (
+      saved === 'modern-mono' ||
+      saved === 'sidebar-gold' ||
+      saved === 'yellow-editorial'
+    ) {
+      return saved;
+    }
     return 'classic-navy';
   } catch {
     return 'classic-navy';
@@ -108,6 +119,17 @@ export default function App() {
               >
                 Sidebar Emas
               </button>
+              <button
+                type="button"
+                onClick={() => setTemplate('yellow-editorial')}
+                className={`rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  template === 'yellow-editorial'
+                    ? 'bg-[#EFE13B] text-[#1E1E1E]'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Kuning Editorial
+              </button>
             </div>
 
             <button
@@ -142,6 +164,7 @@ export default function App() {
           {template === 'classic-navy' && <CvPreview data={cvData} />}
           {template === 'modern-mono' && <CvPreviewModern data={cvData} />}
           {template === 'sidebar-gold' && <CvPreviewSidebar data={cvData} />}
+          {template === 'yellow-editorial' && <CvPreviewYellow data={cvData} />}
         </section>
       </main>
     </div>
