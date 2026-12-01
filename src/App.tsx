@@ -3,18 +3,20 @@ import { LayoutTemplate, Printer, RotateCcw } from 'lucide-react';
 import { CvForm } from './components/CvForm';
 import { CvPreview } from './components/CvPreview';
 import { CvPreviewModern } from './components/CvPreviewModern';
+import { CvPreviewSidebar } from './components/CvPreviewSidebar';
 import { defaultCvData } from './data/defaultCv';
 import { CvData } from './types/cv';
 
 const STORAGE_KEY = 'cvmaker_data_v8';
 const TEMPLATE_KEY = 'cvmaker_template_v1';
 
-type CvTemplate = 'classic-navy' | 'modern-mono';
+type CvTemplate = 'classic-navy' | 'modern-mono' | 'sidebar-gold';
 
 function loadInitialTemplate(): CvTemplate {
   try {
     const saved = localStorage.getItem(TEMPLATE_KEY);
-    return saved === 'modern-mono' ? 'modern-mono' : 'classic-navy';
+    if (saved === 'modern-mono' || saved === 'sidebar-gold') return saved;
+    return 'classic-navy';
   } catch {
     return 'classic-navy';
   }
@@ -95,6 +97,17 @@ export default function App() {
               >
                 Minimalis
               </button>
+              <button
+                type="button"
+                onClick={() => setTemplate('sidebar-gold')}
+                className={`rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  template === 'sidebar-gold'
+                    ? 'bg-[#2C3542] text-[#F0B429]'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Sidebar Emas
+              </button>
             </div>
 
             <button
@@ -126,11 +139,9 @@ export default function App() {
 
         {/* Right A4 Preview */}
         <section className="flex-1 overflow-x-auto pb-8">
-          {template === 'classic-navy' ? (
-            <CvPreview data={cvData} />
-          ) : (
-            <CvPreviewModern data={cvData} />
-          )}
+          {template === 'classic-navy' && <CvPreview data={cvData} />}
+          {template === 'modern-mono' && <CvPreviewModern data={cvData} />}
+          {template === 'sidebar-gold' && <CvPreviewSidebar data={cvData} />}
         </section>
       </main>
     </div>
