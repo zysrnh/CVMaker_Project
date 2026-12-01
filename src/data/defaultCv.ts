@@ -33,6 +33,34 @@ export const defaultCvData: CvData = {
       gpa: '',
       period: '2025-Sekarang',
     },
+    {
+      id: 'edu-2',
+      institution: 'SMKN 7 Baleendah',
+      degree: 'Rekayasa Perangkat Lunak',
+      gpa: '',
+      period: '2022-2025',
+    },
+    {
+      id: 'edu-3',
+      institution: 'MTs Negeri 1 Bandung',
+      degree: '',
+      gpa: '',
+      period: '2019-2022',
+    },
+    {
+      id: 'edu-4',
+      institution: "MI Mathla'ul Huda Baleendah",
+      degree: '',
+      gpa: '',
+      period: '2013-2019',
+    },
+    {
+      id: 'edu-5',
+      institution: 'RA Al-Anijiyyah',
+      degree: '',
+      gpa: '',
+      period: '2011-2013',
+    },
   ],
   experience: [
     {

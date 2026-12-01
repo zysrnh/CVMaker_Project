@@ -168,7 +168,7 @@ export function CvPreview({ data }: CvPreviewProps) {
                     aria-hidden="true"
                   />
                 )}
-                <div className="space-y-4">
+                <div className="space-y-2.5">
                   {data.education.map((edu) => (
                     <div key={edu.id} className="relative">
                       <span
