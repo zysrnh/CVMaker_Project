@@ -69,7 +69,7 @@ export const defaultCvData: CvData = {
       role: 'Freelance Fullstack Web & Mobile Developer',
       period: '2025-Sekarang',
       description:
-        'Mengembangkan sistem informasi instansi, event, dan klien bisnis menggunakan Laravel/Blade serta aplikasi scanner mobile (Flutter), seperti Absensi Kadin, Asita Meeting & Mobile Scan, Hipmi Jabar, Tahura Hunt Venture, Nawasena CRM, Patenpakminko, Ikhlas Arsip, Smadiment, BNI & ISMI Registration, serta Mitsubishi.',
+        '- Membangun sistem informasi instansi & bisnis (SIKTN, Patenpakminko, Nawasena CRM, Ikhlas Arsip, Smadiment, Mitsubishi) dengan Laravel & Blade.\n- Mengembangkan sistem event, absensi & registrasi (Absensi Kadin, Asita Meeting, Hipmi Jabar, BNI & ISMI Registration, Tahura Hunt Venture).\n- Membuat aplikasi mobile scanner pendamping menggunakan Flutter/Dart (Asita Mobile Scan & Mitsubishi Mobile).',
     },
     {
       id: 'exp-2',
@@ -77,7 +77,7 @@ export const defaultCvData: CvData = {
       role: 'Freelance Web & Mobile Developer',
       period: '2025-Sekarang',
       description:
-        'Membangun aplikasi web dan mobile secara mandiri, meliputi ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, e-SPMI, SIM Microteaching), CoreTax Simulator (React & Laravel), web portofolio (MiniPortofolio & NaooPortofolio), YScrapy, NaooLift, Naoo Mobile App, dan CV Maker.',
+        '- Mengembangkan ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, e-SPMI, SIM Microteaching).\n- Membangun aplikasi web & simulasi modern seperti CoreTax Simulator (React & Laravel), YScrapy, NaooLift, dan CV Maker.\n- Merancang web portofolio interaktif (MiniPortofolio & NaooPortofolio) serta aplikasi mobile Naoo App (Flutter).',
     },
     {
       id: 'exp-3',
@@ -85,7 +85,7 @@ export const defaultCvData: CvData = {
       role: 'Anggota Himpunan Mahasiswa Teknik Informatika',
       period: '2025-Sekarang',
       description:
-        'Aktif dalam kegiatan organisasi kemahasiswaan serta mengembangkan platform internal himpunan berbasis web, seperti POKJA HIMA, Forum HMIF (TypeScript), dan Himtech (Laravel Blade).',
+        '- Aktif dalam program kerja dan kolaborasi organisasi mahasiswa Teknik Informatika.\n- Mengembangkan platform web internal himpunan seperti POKJA HIMA, Forum HMIF (TypeScript), dan Himtech (Laravel Blade).',
     },
     {
       id: 'exp-4',
@@ -93,7 +93,7 @@ export const defaultCvData: CvData = {
       role: 'Divisi Publikasi, Dekorasi & Dokumentasi (PDD)',
       period: '2026',
       description:
-        'Bertanggung jawab atas publikasi informasi kegiatan, pembuatan materi visual, serta dokumentasi acara selama rangkaian Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB).',
+        '- Mengelola publikasi informasi, materi desain visual, serta dokumentasi selama rangkaian kegiatan PKKMB.',
     },
   ],
 };

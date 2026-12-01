@@ -16,6 +16,30 @@ function SectionTitle({ title }: { title: string }) {
   );
 }
 
+function ExperienceDescription({ text }: { text: string }) {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="space-y-1 text-left text-[11.2px] leading-[1.55] text-[#2E3545]">
+      {lines.map((line, idx) => {
+        const isBullet = line.startsWith('- ') || line.startsWith('• ');
+        if (isBullet) {
+          return (
+            <div key={idx} className="flex items-start gap-2">
+              <span className="mt-[6.5px] h-[4px] w-[4px] shrink-0 rounded-full bg-[#27395B]" />
+              <span>{line.slice(2)}</span>
+            </div>
+          );
+        }
+        return <p key={idx}>{line}</p>;
+      })}
+    </div>
+  );
+}
+
 export function CvPreview({ data }: CvPreviewProps) {
   return (
     <div className="print-area cv-sans relative mx-auto min-h-[297mm] w-[210mm] overflow-hidden bg-[#F4F5FA] text-[#3B4252] shadow-md">
@@ -121,7 +145,7 @@ export function CvPreview({ data }: CvPreviewProps) {
             {/* Tentang Saya */}
             <section>
               <SectionTitle title="Tentang Saya" />
-              <p className="text-justify text-[11.5px] leading-[1.62] whitespace-pre-line text-[#3B4252]">
+              <p className="text-left text-[11.3px] leading-[1.6] whitespace-pre-line text-[#2E3545]">
                 {data.about}
               </p>
             </section>
@@ -209,7 +233,7 @@ export function CvPreview({ data }: CvPreviewProps) {
                     aria-hidden="true"
                   />
                 )}
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {data.experience.map((exp) => (
                     <div key={exp.id} className="relative">
                       <span
@@ -225,14 +249,12 @@ export function CvPreview({ data }: CvPreviewProps) {
                         </span>
                       </div>
                       {exp.role && (
-                        <p className="mt-0.5 mb-1.5 text-[11.5px] font-medium text-[#3B4252]">
+                        <p className="mt-0.5 mb-1.5 text-[11.5px] font-semibold text-[#3B4252]">
                           {exp.role}
                         </p>
                       )}
                       {exp.description && (
-                        <p className="text-justify text-[11.5px] leading-[1.55] whitespace-pre-line text-[#3B4252]">
-                          {exp.description}
-                        </p>
+                        <ExperienceDescription text={exp.description} />
                       )}
                     </div>
                   ))}
