@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { Plus, Trash2, Upload, X } from 'lucide-react';
 import {
   CvData,
@@ -6,6 +6,7 @@ import {
   ExperienceItem,
   LanguageItem,
 } from '../types/cv';
+import { PhotoCropModal } from './PhotoCropModal';
 
 interface CvFormProps {
   data: CvData;
@@ -17,17 +18,20 @@ const inputClass =
 const labelClass = 'mb-1 block text-xs font-semibold text-slate-600';
 
 export function CvForm({ data, onChange }: CvFormProps) {
+  const [cropSource, setCropSource] = useState<string | null>(null);
+
   const updateField = <K extends keyof CvData>(key: K, value: CvData[K]) => {
     onChange({ ...data, [key]: value });
   };
 
   const handlePhotoUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        updateField('photoUrl', reader.result);
+        setCropSource(reader.result);
       }
     };
     reader.readAsDataURL(file);
@@ -144,7 +148,18 @@ export function CvForm({ data, onChange }: CvFormProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <>
+      {cropSource && (
+        <PhotoCropModal
+          imageSrc={cropSource}
+          onCancel={() => setCropSource(null)}
+          onConfirm={(croppedDataUrl) => {
+            updateField('photoUrl', croppedDataUrl);
+            setCropSource(null);
+          }}
+        />
+      )}
+      <div className="space-y-6">
       {/* Profil */}
       <section className="rounded border border-slate-200 bg-white p-4">
         <h3 className="mb-3 border-b border-slate-200 pb-2 text-sm font-bold text-[#27395B]">
@@ -470,6 +485,7 @@ export function CvForm({ data, onChange }: CvFormProps) {
           ))}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
