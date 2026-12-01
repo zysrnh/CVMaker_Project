@@ -1,11 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Printer, RotateCcw } from 'lucide-react';
+import { LayoutTemplate, Printer, RotateCcw } from 'lucide-react';
 import { CvForm } from './components/CvForm';
 import { CvPreview } from './components/CvPreview';
+import { CvPreviewModern } from './components/CvPreviewModern';
 import { defaultCvData } from './data/defaultCv';
 import { CvData } from './types/cv';
 
 const STORAGE_KEY = 'cvmaker_data_v8';
+const TEMPLATE_KEY = 'cvmaker_template_v1';
+
+type CvTemplate = 'classic-navy' | 'modern-mono';
+
+function loadInitialTemplate(): CvTemplate {
+  try {
+    const saved = localStorage.getItem(TEMPLATE_KEY);
+    return saved === 'modern-mono' ? 'modern-mono' : 'classic-navy';
+  } catch {
+    return 'classic-navy';
+  }
+}
 
 function loadInitialData(): CvData {
   try {
@@ -19,6 +32,7 @@ function loadInitialData(): CvData {
 
 export default function App() {
   const [cvData, setCvData] = useState<CvData>(loadInitialData);
+  const [template, setTemplate] = useState<CvTemplate>(loadInitialTemplate);
 
   useEffect(() => {
     try {
@@ -27,6 +41,14 @@ export default function App() {
       // Ignore storage quota errors (e.g. large base64 photos)
     }
   }, [cvData]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TEMPLATE_KEY, template);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [template]);
 
   const handleReset = () => {
     setCvData(defaultCvData);
@@ -44,7 +66,37 @@ export default function App() {
               Edit data di kiri, preview A4 otomatis update di kanan
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Template Switcher */}
+            <div className="inline-flex items-center rounded border border-slate-300 bg-slate-100 p-0.5">
+              <span className="hidden items-center gap-1 px-2 text-xs font-medium text-slate-500 sm:inline-flex">
+                <LayoutTemplate className="h-3.5 w-3.5" />
+                Format:
+              </span>
+              <button
+                type="button"
+                onClick={() => setTemplate('classic-navy')}
+                className={`rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  template === 'classic-navy'
+                    ? 'bg-[#27395B] text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Navy Klasik
+              </button>
+              <button
+                type="button"
+                onClick={() => setTemplate('modern-mono')}
+                className={`rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  template === 'modern-mono'
+                    ? 'bg-[#111111] text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Minimalis
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={handleReset}
@@ -74,7 +126,11 @@ export default function App() {
 
         {/* Right A4 Preview */}
         <section className="flex-1 overflow-x-auto pb-8">
-          <CvPreview data={cvData} />
+          {template === 'classic-navy' ? (
+            <CvPreview data={cvData} />
+          ) : (
+            <CvPreviewModern data={cvData} />
+          )}
         </section>
       </main>
     </div>
