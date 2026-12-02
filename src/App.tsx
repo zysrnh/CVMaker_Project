@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LayoutTemplate, Printer, RotateCcw } from 'lucide-react';
 import { CvForm } from './components/CvForm';
 import { CvPreview } from './components/CvPreview';
+import { CvPreviewAts } from './components/CvPreviewAts';
 import { CvPreviewModern } from './components/CvPreviewModern';
 import { CvPreviewSidebar } from './components/CvPreviewSidebar';
 import { CvPreviewYellow } from './components/CvPreviewYellow';
@@ -15,7 +16,8 @@ type CvTemplate =
   | 'classic-navy'
   | 'modern-mono'
   | 'sidebar-gold'
-  | 'yellow-editorial';
+  | 'yellow-editorial'
+  | 'ats-friendly';
 
 function loadInitialTemplate(): CvTemplate {
   try {
@@ -23,7 +25,8 @@ function loadInitialTemplate(): CvTemplate {
     if (
       saved === 'modern-mono' ||
       saved === 'sidebar-gold' ||
-      saved === 'yellow-editorial'
+      saved === 'yellow-editorial' ||
+      saved === 'ats-friendly'
     ) {
       return saved;
     }
@@ -130,6 +133,17 @@ export default function App() {
               >
                 Kuning Editorial
               </button>
+              <button
+                type="button"
+                onClick={() => setTemplate('ats-friendly')}
+                className={`rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  template === 'ats-friendly'
+                    ? 'bg-neutral-900 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                ATS Friendly
+              </button>
             </div>
 
             <button
@@ -165,6 +179,7 @@ export default function App() {
           {template === 'modern-mono' && <CvPreviewModern data={cvData} />}
           {template === 'sidebar-gold' && <CvPreviewSidebar data={cvData} />}
           {template === 'yellow-editorial' && <CvPreviewYellow data={cvData} />}
+          {template === 'ats-friendly' && <CvPreviewAts data={cvData} />}
         </section>
       </main>
     </div>
