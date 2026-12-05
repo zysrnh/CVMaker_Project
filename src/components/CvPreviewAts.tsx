@@ -6,7 +6,7 @@ interface CvPreviewAtsProps {
 
 function AtsSectionTitle({ title }: { title: string }) {
   return (
-    <h2 className="mt-4 mb-2 border-b-[1.5px] border-neutral-900 pb-0.5 text-[11.5px] font-bold tracking-wider text-neutral-900 uppercase">
+    <h2 className="mt-3.5 mb-1.5 border-b border-neutral-800 pb-0.5 text-[11px] font-bold tracking-wider text-neutral-900 uppercase">
       {title}
     </h2>
   );
@@ -26,12 +26,12 @@ function AtsDescription({ text }: { text: string }) {
   );
 
   return (
-    <div className="mt-1 space-y-1 text-[10.5px] leading-[1.48] text-neutral-800">
+    <div className="mt-0.5 space-y-0.5 text-[9.8px] leading-[1.42] text-neutral-800">
       {paragraphs.map((p, idx) => (
         <p key={idx}>{p}</p>
       ))}
       {bullets.length > 0 && (
-        <ul className="list-disc space-y-0.5 pl-5">
+        <ul className="list-disc space-y-0.5 pl-4">
           {bullets.map((b, idx) => (
             <li key={idx}>{b.slice(2)}</li>
           ))}
@@ -41,9 +41,64 @@ function AtsDescription({ text }: { text: string }) {
   );
 }
 
+function groupSkillsForAts(skills: string[]) {
+  const core: string[] = [];
+  const ui: string[] = [];
+  const tools: string[] = [];
+  const methods: string[] = [];
+
+  for (const skill of skills) {
+    const lower = skill.toLowerCase();
+    if (lower.includes('ai') || lower.includes('agentic') || lower.includes('agile')) {
+      methods.push(skill);
+    } else if (lower.includes('tailwind') || lower.includes('css') || lower.includes('ui')) {
+      ui.push(skill);
+    } else if (lower.includes('mysql') || lower.includes('database') || lower.includes('git')) {
+      tools.push(skill);
+    } else {
+      core.push(skill);
+    }
+  }
+
+  return [
+    { label: 'Core', items: core },
+    { label: 'UI & Styling', items: ui },
+    { label: 'Database & Tools', items: tools },
+    { label: 'Methods', items: methods },
+  ].filter((group) => group.items.length > 0);
+}
+
+const FEATURED_PROJECTS = [
+  {
+    name: 'CoreTax Simulator',
+    tools: 'React, TypeScript, Laravel, Tailwind CSS',
+    impact:
+      'Membangun simulasi sistem administrasi perpajakan interaktif berbasis web dengan alur pelaporan terstruktur.',
+  },
+  {
+    name: 'Ekosistem Portal Akademik IAI Persis',
+    tools: 'Laravel, Blade, MySQL, JavaScript',
+    impact:
+      'Mengembangkan sistem Perpustakaan, MBKM, PMB, Pasca, Penerbitan, e-SPMI, dan SIM Microteaching untuk kebutuhan kampus.',
+  },
+  {
+    name: 'Sistem Absensi & Scanner Event (Kadin & Asita)',
+    tools: 'Laravel, Flutter, Dart, REST API',
+    impact:
+      'Mengintegrasikan dashboard admin web dengan aplikasi mobile scanner QR/barcode untuk pencatatan kehadiran real-time.',
+  },
+  {
+    name: 'CV Maker Web App',
+    tools: 'React, TypeScript, Tailwind CSS, HTML5 Canvas',
+    impact:
+      'Membuat aplikasi pembuat CV multi-format (termasuk ATS Friendly) dengan fitur crop foto interaktif dan export PDF A4.',
+  },
+];
+
 export function CvPreviewAts({ data }: CvPreviewAtsProps) {
   const contactParts = [
     data.phone,
+    data.address,
     data.email,
     data.github ? data.github.replace(/^https?:\/\//, '') : '',
     data.website
@@ -51,23 +106,23 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       : '',
   ].filter(Boolean);
 
+  const skillGroups = groupSkillsForAts(data.skills);
+
   return (
-    <div className="print-area cv-sans mx-auto min-h-[297mm] w-[210mm] bg-white px-[18mm] py-[14mm] text-neutral-900 shadow-md">
-      {/* ATS Header: Pure text, single column */}
-      <header className="border-b-2 border-neutral-900 pb-3 text-center">
-        <h1 className="text-[22px] font-bold tracking-wide text-neutral-950 uppercase">
+    <div className="print-area cv-sans mx-auto min-h-[297mm] w-[210mm] bg-white px-[17mm] py-[13mm] text-neutral-900 shadow-md">
+      {/* Centered ATS Header */}
+      <header className="text-center">
+        <h1 className="text-[24px] font-extrabold tracking-wide text-[#0F172A] uppercase">
           {data.fullName || 'NAMA LENGKAP'}
         </h1>
-        <p className="mt-0.5 text-[12px] font-semibold text-neutral-700">
+        <p className="mt-0.5 text-[11px] font-medium tracking-[0.18em] text-neutral-700 uppercase">
           {data.subtitle || 'Posisi / Bidang Keahlian'}
         </p>
-        {data.address && (
-          <p className="mt-1.5 text-[10px] text-neutral-700">{data.address}</p>
-        )}
+
         {contactParts.length > 0 && (
-          <p className="mt-0.5 text-[10px] text-neutral-800">
+          <div className="mt-3 border-y border-neutral-800 py-1.5 text-[9.3px] leading-snug text-neutral-800">
             {contactParts.join('  |  ')}
-          </p>
+          </div>
         )}
       </header>
 
@@ -75,32 +130,9 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {data.about && (
         <section>
           <AtsSectionTitle title="Ringkasan Profesional" />
-          <p className="text-left text-[10.5px] leading-[1.52] whitespace-pre-line text-neutral-800">
+          <p className="text-left text-[9.8px] leading-[1.46] whitespace-pre-line text-neutral-800">
             {data.about}
           </p>
-        </section>
-      )}
-
-      {/* Pengalaman Kerja & Organisasi */}
-      {data.experience.length > 0 && (
-        <section>
-          <AtsSectionTitle title="Pengalaman Kerja & Organisasi" />
-          <div className="space-y-3">
-            {data.experience.map((exp) => (
-              <article key={exp.id}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-[11px] font-bold text-neutral-950">
-                    {exp.role || exp.company}
-                    {exp.role && exp.company ? ` — ${exp.company}` : ''}
-                  </h3>
-                  <span className="shrink-0 text-[10.5px] font-semibold text-neutral-800">
-                    {exp.period}
-                  </span>
-                </div>
-                {exp.description && <AtsDescription text={exp.description} />}
-              </article>
-            ))}
-          </div>
         </section>
       )}
 
@@ -108,51 +140,90 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {data.education.length > 0 && (
         <section>
           <AtsSectionTitle title="Pendidikan" />
-          <div className="space-y-1.5">
+          <div className="space-y-1 text-[9.8px] text-neutral-800">
             {data.education.map((edu) => (
-              <div
-                key={edu.id}
-                className="flex items-baseline justify-between gap-4"
-              >
-                <div className="text-[10.5px] text-neutral-800">
-                  <span className="font-bold text-neutral-950">
-                    {edu.institution}
+              <p key={edu.id}>
+                {edu.degree && (
+                  <span className="font-semibold text-neutral-950">
+                    {edu.degree} |{' '}
                   </span>
-                  {edu.degree && <span> — {edu.degree}</span>}
-                  {edu.gpa && <span> (IPK: {edu.gpa})</span>}
-                </div>
-                <span className="shrink-0 text-[10.5px] font-semibold text-neutral-800">
-                  {edu.period}
+                )}
+                <span className="font-semibold text-neutral-900">
+                  {edu.institution}
                 </span>
-              </div>
+                {' | '}
+                <span>{edu.period}</span>
+                {edu.gpa && <span> (IPK: {edu.gpa})</span>}
+              </p>
             ))}
           </div>
         </section>
       )}
 
-      {/* Keahlian */}
-      {data.skills.length > 0 && (
+      {/* Pengalaman */}
+      {data.experience.length > 0 && (
         <section>
-          <AtsSectionTitle title="Keahlian" />
-          <p className="text-[10.5px] leading-[1.55] text-neutral-800">
-            {data.skills.join(' • ')}
-          </p>
+          <AtsSectionTitle title="Pengalaman" />
+          <div className="space-y-2.5">
+            {data.experience.map((exp) => (
+              <article key={exp.id}>
+                <p className="text-[10px] font-semibold text-neutral-950">
+                  {[exp.company, exp.role, exp.period]
+                    .filter(Boolean)
+                    .join('  |  ')}
+                </p>
+                {exp.description && <AtsDescription text={exp.description} />}
+              </article>
+            ))}
+          </div>
         </section>
       )}
 
-      {/* Bahasa */}
-      {data.languages.length > 0 && (
+      {/* Keahlian (Grouped) */}
+      {(skillGroups.length > 0 || data.languages.length > 0) && (
         <section>
-          <AtsSectionTitle title="Bahasa" />
-          <p className="text-[10.5px] text-neutral-800">
-            {data.languages
-              .map((lang) =>
-                lang.level ? `${lang.name} (${lang.level})` : lang.name,
-              )
-              .join(' • ')}
-          </p>
+          <AtsSectionTitle title="Keahlian" />
+          <div className="space-y-0.5 text-[9.8px] leading-[1.45] text-neutral-800">
+            {skillGroups.map((group) => (
+              <p key={group.label}>
+                <strong className="font-semibold text-neutral-950">
+                  {group.label}:{' '}
+                </strong>
+                {group.items.join(', ')}
+              </p>
+            ))}
+            {data.languages.length > 0 && (
+              <p>
+                <strong className="font-semibold text-neutral-950">
+                  Bahasa:{' '}
+                </strong>
+                {data.languages
+                  .map((lang) =>
+                    lang.level ? `${lang.name} (${lang.level})` : lang.name,
+                  )
+                  .join(', ')}
+              </p>
+            )}
+          </div>
         </section>
       )}
+
+      {/* Proyek Unggulan */}
+      <section>
+        <AtsSectionTitle title="Proyek Unggulan" />
+        <div className="space-y-2">
+          {FEATURED_PROJECTS.map((proj) => (
+            <div key={proj.name} className="text-[9.8px] text-neutral-800">
+              <p className="font-semibold text-neutral-950">
+                {proj.name} <span className="font-normal text-neutral-700">| {proj.tools}</span>
+              </p>
+              <ul className="mt-0.5 list-disc pl-4">
+                <li>{proj.impact}</li>
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
