@@ -9,7 +9,7 @@ import { CvPreviewYellow } from './components/CvPreviewYellow';
 import { defaultCvData } from './data/defaultCv';
 import { CvData } from './types/cv';
 
-const STORAGE_KEY = 'cvmaker_data_v8';
+const STORAGE_KEY = 'cvmaker_data_v9';
 const TEMPLATE_KEY = 'cvmaker_template_v1';
 
 type CvTemplate =

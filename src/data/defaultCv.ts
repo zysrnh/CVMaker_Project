@@ -11,15 +11,19 @@ export const defaultCvData: CvData = {
   github: 'github.com/zysrnh',
   website: 'https://zysrnh.github.io/MiniPortofolio_UTS/',
   about:
-    'Mahasiswa S1 Teknik Informatika (Semester 3) di Institut Digital Ekonomi LPKIA sekaligus Fullstack Web & Mobile Developer. Berpengalaman membangun aplikasi web dan mobile modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, Tailwind CSS, serta Flutter/Dart untuk sistem pemerintahan, portal akademik, event, dan bisnis.',
+    'Mahasiswa S1 Teknik Informatika (Semester 3) di Institut Digital Ekonomi LPKIA sekaligus Fullstack Web & Mobile Developer dengan pengalaman lebih dari 1 tahun (sejak Agustus 2025). Terbiasa membangun aplikasi web dan mobile modern menggunakan Laravel/Blade, React, TypeScript, Inertia.js, Tailwind CSS, serta Flutter/Dart untuk sistem pemerintahan, portal akademik, event, dan bisnis.',
   skills: [
     'Laravel & PHP (Blade, REST API)',
     'React, TypeScript & Inertia.js',
     'Tailwind CSS & Responsive UI',
     'JavaScript (ES6+) & DOM',
     'Flutter / Dart (Mobile App)',
-    'MySQL & Perancangan Database',
+    'MySQL, PostgreSQL & Perancangan Database',
+    'Git & GitHub',
     'AI-Assisted & Agentic Development',
+    'Problem Solving & Analitis',
+    'Kerja Tim & Komunikasi',
+    'Manajemen Waktu & Adaptif',
   ],
   languages: [
     { id: 'lang-1', name: 'Indonesia', level: 'Aktif' },
@@ -67,7 +71,7 @@ export const defaultCvData: CvData = {
       id: 'exp-1',
       company: 'Cyberlabs',
       role: 'Freelance Fullstack Web & Mobile Developer',
-      period: '2025-Sekarang',
+      period: 'Agu 2025-Sekarang',
       description:
         '- Membangun sistem informasi instansi & bisnis (SIKTN, Patenpakminko, Nawasena CRM, Ikhlas Arsip, Smadiment, Mitsubishi) dengan Laravel & Blade.\n- Mengembangkan sistem event, absensi & registrasi (Absensi Kadin, Asita Meeting, Hipmi Jabar, BNI & ISMI Registration, Tahura Hunt Venture).\n- Membuat aplikasi mobile scanner pendamping menggunakan Flutter/Dart (Asita Mobile Scan & Mitsubishi Mobile).',
     },
@@ -75,7 +79,7 @@ export const defaultCvData: CvData = {
       id: 'exp-2',
       company: 'Proyek Independen & Instansi',
       role: 'Freelance Web & Mobile Developer',
-      period: '2025-Sekarang',
+      period: 'Agu 2025-Sekarang',
       description:
         '- Mengembangkan ekosistem portal akademik IAI Persis (Perpustakaan, MBKM, Pasca, Penerbitan, PMB, PIAUD, e-SPMI, SIM Microteaching).\n- Membangun aplikasi web & simulasi modern seperti CoreTax Simulator (React & Laravel), YScrapy, NaooLift, dan CV Maker.\n- Merancang web portofolio interaktif (MiniPortofolio & NaooPortofolio) serta aplikasi mobile Naoo App (Flutter).',
     },

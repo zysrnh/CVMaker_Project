@@ -46,14 +46,37 @@ function groupSkillsForAts(skills: string[]) {
   const ui: string[] = [];
   const tools: string[] = [];
   const methods: string[] = [];
+  const soft: string[] = [];
 
   for (const skill of skills) {
     const lower = skill.toLowerCase();
-    if (lower.includes('ai') || lower.includes('agentic') || lower.includes('agile')) {
+    if (
+      lower.includes('problem solving') ||
+      lower.includes('komunikasi') ||
+      lower.includes('kerja tim') ||
+      lower.includes('manajemen waktu') ||
+      lower.includes('adaptif') ||
+      lower.includes('kepemimpinan')
+    ) {
+      soft.push(skill);
+    } else if (
+      lower.includes('ai') ||
+      lower.includes('agentic') ||
+      lower.includes('agile')
+    ) {
       methods.push(skill);
-    } else if (lower.includes('tailwind') || lower.includes('css') || lower.includes('ui')) {
+    } else if (
+      lower.includes('tailwind') ||
+      lower.includes('css') ||
+      lower.includes('ui')
+    ) {
       ui.push(skill);
-    } else if (lower.includes('mysql') || lower.includes('database') || lower.includes('git')) {
+    } else if (
+      lower.includes('mysql') ||
+      lower.includes('postgres') ||
+      lower.includes('database') ||
+      lower.includes('git')
+    ) {
       tools.push(skill);
     } else {
       core.push(skill);
@@ -65,6 +88,7 @@ function groupSkillsForAts(skills: string[]) {
     { label: 'UI & Styling', items: ui },
     { label: 'Database & Tools', items: tools },
     { label: 'Methods', items: methods },
+    { label: 'Soft Skills', items: soft },
   ].filter((group) => group.items.length > 0);
 }
 
