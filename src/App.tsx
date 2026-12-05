@@ -72,7 +72,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="print-shell min-h-screen bg-slate-100">
       {/* Top Action Bar */}
       <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white px-5 py-3">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
@@ -167,14 +167,14 @@ export default function App() {
       </header>
 
       {/* Main Split View */}
-      <main className="mx-auto flex max-w-[1440px] flex-col gap-6 p-5 lg:flex-row lg:items-start">
+      <main className="print-main mx-auto flex max-w-[1440px] flex-col gap-6 p-5 lg:flex-row lg:items-start">
         {/* Left Editor */}
         <aside className="no-print w-full shrink-0 lg:w-[420px]">
           <CvForm data={cvData} onChange={setCvData} />
         </aside>
 
         {/* Right A4 Preview */}
-        <section className="flex-1 overflow-x-auto pb-8">
+        <section className="print-section flex-1 overflow-x-auto pb-8">
           {template === 'classic-navy' && <CvPreview data={cvData} />}
           {template === 'modern-mono' && <CvPreviewModern data={cvData} />}
           {template === 'sidebar-gold' && <CvPreviewSidebar data={cvData} />}

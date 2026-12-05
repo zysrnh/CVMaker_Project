@@ -26,7 +26,7 @@
     height: 297mm;
     margin: 0 !important;
     padding: 0 !important;
-    background: #f4f5fa !important;
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -35,9 +35,20 @@
     display: none !important;
   }
 
-  .print-area {
+  .print-shell,
+  .print-main,
+  .print-section {
     margin: 0 !important;
     padding: 0 !important;
+    max-width: none !important;
+    width: 210mm !important;
+    display: block !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .print-area {
+    margin: 0 !important;
     width: 210mm !important;
     min-height: 297mm !important;
     box-shadow: none !important;

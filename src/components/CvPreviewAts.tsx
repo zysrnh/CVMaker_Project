@@ -6,7 +6,7 @@ interface CvPreviewAtsProps {
 
 function AtsSectionTitle({ title }: { title: string }) {
   return (
-    <h2 className="mt-3.5 mb-1.5 border-b border-neutral-800 pb-0.5 text-[11px] font-bold tracking-wider text-neutral-900 uppercase">
+    <h2 className="mt-2.5 mb-1 border-b border-neutral-800 pb-0.5 text-[10.5px] font-bold tracking-wider text-neutral-900 uppercase">
       {title}
     </h2>
   );
@@ -26,7 +26,7 @@ function AtsDescription({ text }: { text: string }) {
   );
 
   return (
-    <div className="mt-0.5 space-y-0.5 text-[9.8px] leading-[1.42] text-neutral-800">
+    <div className="mt-0.5 space-y-0.5 text-[9.3px] leading-[1.36] text-neutral-800">
       {paragraphs.map((p, idx) => (
         <p key={idx}>{p}</p>
       ))}
@@ -60,7 +60,8 @@ function groupSkillsForAts(skills: string[]) {
     ) {
       soft.push(skill);
     } else if (
-      lower.includes('ai') ||
+      /\bai\b/.test(lower) ||
+      lower.includes('ai-') ||
       lower.includes('agentic') ||
       lower.includes('agile')
     ) {
@@ -68,7 +69,7 @@ function groupSkillsForAts(skills: string[]) {
     } else if (
       lower.includes('tailwind') ||
       lower.includes('css') ||
-      lower.includes('ui')
+      /\bui\b/.test(lower)
     ) {
       ui.push(skill);
     } else if (
@@ -133,19 +134,24 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
   const skillGroups = groupSkillsForAts(data.skills);
 
   return (
-    <div className="print-area cv-sans mx-auto min-h-[297mm] w-[210mm] bg-white px-[17mm] py-[13mm] text-neutral-900 shadow-md">
+    <div className="print-area cv-sans mx-auto min-h-[297mm] w-[210mm] bg-white px-[14mm] py-[10mm] text-neutral-900 shadow-md">
       {/* Centered ATS Header */}
       <header className="text-center">
-        <h1 className="text-[24px] font-extrabold tracking-wide text-[#0F172A] uppercase">
+        <h1 className="text-[22px] font-extrabold tracking-wide text-[#0F172A] uppercase">
           {data.fullName || 'NAMA LENGKAP'}
         </h1>
-        <p className="mt-0.5 text-[11px] font-medium tracking-[0.18em] text-neutral-700 uppercase">
+        <p className="mt-0.5 text-[10.5px] font-medium tracking-[0.18em] text-neutral-700 uppercase">
           {data.subtitle || 'Posisi / Bidang Keahlian'}
         </p>
 
         {contactParts.length > 0 && (
-          <div className="mt-3 border-y border-neutral-800 py-1.5 text-[9.3px] leading-snug text-neutral-800">
-            {contactParts.join('  |  ')}
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 border-y border-neutral-800 py-1 text-[8.8px] leading-snug text-neutral-800">
+            {contactParts.map((part, idx) => (
+              <span key={idx}>
+                {idx > 0 && <span className="mr-2 text-neutral-400">|</span>}
+                {part}
+              </span>
+            ))}
           </div>
         )}
       </header>
@@ -154,7 +160,7 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {data.about && (
         <section>
           <AtsSectionTitle title="Ringkasan Profesional" />
-          <p className="text-left text-[9.8px] leading-[1.46] whitespace-pre-line text-neutral-800">
+          <p className="text-left text-[9.3px] leading-[1.4] whitespace-pre-line text-neutral-800">
             {data.about}
           </p>
         </section>
@@ -164,7 +170,7 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {data.education.length > 0 && (
         <section>
           <AtsSectionTitle title="Pendidikan" />
-          <div className="space-y-1 text-[9.8px] text-neutral-800">
+          <div className="space-y-0.5 text-[9.3px] leading-[1.35] text-neutral-800">
             {data.education.map((edu) => (
               <p key={edu.id}>
                 {edu.degree && (
@@ -188,10 +194,10 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {data.experience.length > 0 && (
         <section>
           <AtsSectionTitle title="Pengalaman" />
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {data.experience.map((exp) => (
               <article key={exp.id}>
-                <p className="text-[10px] font-semibold text-neutral-950">
+                <p className="text-[9.6px] font-semibold text-neutral-950">
                   {[exp.company, exp.role, exp.period]
                     .filter(Boolean)
                     .join('  |  ')}
@@ -207,7 +213,7 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {(skillGroups.length > 0 || data.languages.length > 0) && (
         <section>
           <AtsSectionTitle title="Keahlian" />
-          <div className="space-y-0.5 text-[9.8px] leading-[1.45] text-neutral-800">
+          <div className="space-y-0.5 text-[9.3px] leading-[1.38] text-neutral-800">
             {skillGroups.map((group) => (
               <p key={group.label}>
                 <strong className="font-semibold text-neutral-950">
@@ -235,11 +241,14 @@ export function CvPreviewAts({ data }: CvPreviewAtsProps) {
       {/* Proyek Unggulan */}
       <section>
         <AtsSectionTitle title="Proyek Unggulan" />
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           {FEATURED_PROJECTS.map((proj) => (
-            <div key={proj.name} className="text-[9.8px] text-neutral-800">
+            <div key={proj.name} className="text-[9.3px] leading-[1.35] text-neutral-800">
               <p className="font-semibold text-neutral-950">
-                {proj.name} <span className="font-normal text-neutral-700">| {proj.tools}</span>
+                {proj.name}{' '}
+                <span className="font-normal text-neutral-700">
+                  | {proj.tools}
+                </span>
               </p>
               <ul className="mt-0.5 list-disc pl-4">
                 <li>{proj.impact}</li>
